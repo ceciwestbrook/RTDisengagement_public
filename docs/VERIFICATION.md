@@ -42,19 +42,41 @@ The FSL confound files are written by R; the multivariate spike masks by
 Python. Agreement between them is evidence; agreement within a single pipeline
 is not.
 
-## What this does not verify
+## Timing-file verification against the raw session logs
 
-Timing-file onsets cannot be checked against an independent source, because the
-timing files and the BIDS `_events.tsv` files are produced by the same script
-from the same PsychoPy output. What can be and has been established:
+The timing files and the BIDS `_events.tsv` files are produced by the same
+script from the same PsychoPy session output, so agreement between them shows
+only that both are complete, not that the onsets are right. The onsets were
+therefore checked directly against the raw PsychoPy logs for one participant
+(sub-301, all three runs):
 
-- Modulator values match the probe data, which never passes through the
-  generator (`probe1`, mean-centred within run)
-- Row ordering matches presentation order, and `thoughtNumber` is presentation
-  order, so the position-based indexing in the generator is correct by
-  construction
-- Time zero is the scanner trigger (see `data/example/README.md`)
-- Block durations match the design: 32 s thought blocks, 34-38 s SART blocks
+| Quantity | Result |
+|---|---|
+| Thought block onsets | 27 of 27 exact |
+| SART block onsets | 27 of 27 exact |
+| Probe block onsets | 27 of 27 exact |
+| Time zero vs. scanner trigger | 37-69 ms |
+| Modulator weights (probe 1, mean-centred within run) | exact |
+
+Two points about reproducing this check:
+
+**SART onsets require the RT censoring to be replicated.** A block's onset is
+the first *retained* trial, not the first trial. Trials whose response time
+falls outside mean +/- 3 SD within the run are dropped, and where the censored
+trial is first in a block, the block onset moves to the second trial. Comparing
+raw first-cue times against the timing files without applying this step
+produces apparent discrepancies of 1-4 s.
+
+**Probe block durations differ by up to 0.044 s.** The generator computes the
+probe period as `Fixation_P.started - Reflect.started`; recomputing this from
+the raw log reproduces the timing files to within 0.02-0.04 s, varying in sign.
+This is frame-timing jitter rather than a different quantity, and is immaterial
+on a 28 s nuisance regressor. The `Fixation` events in `events.tsv` record
+`Fixation_earlyfinish`, which is when probe responding ended, not the end of
+the probe window, so a rebuild from the public files must estimate the probe
+end as the next block's onset minus the 2 s fixation that follows. That
+estimate is accurate to 0.056 s.
+
 
 ## Preprocessing options worth noting
 

@@ -34,7 +34,9 @@ and in some cases name other people. They are not shared in any form: they are
 not in this repository, in notebook outputs, or in the OpenNeuro dataset, where
 each thought carries an opaque identifier (`thought_uid`, t01 to t09) instead.
 
-The original PsychoPy session files, which the first version of the timing
-scripts read, are no longer accessible. The OpenNeuro `events.tsv` files carry
-everything the timing files need except one value, the end of the probe period;
-`data/timing/README.md` explains how it is estimated.
+The original PsychoPy session files, which the timing scripts read, are held by
+the lab and are not distributed, since they contain the reminder phrases. The
+OpenNeuro `events.tsv` files carry everything the timing files need except one
+value, the end of the probe period; `data/timing/README.md` explains how it is
+estimated, and `docs/VERIFICATION.md` reports a check of the timing files
+against the original session logs.

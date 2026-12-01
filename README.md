@@ -106,8 +106,8 @@ and where each file is in the dataset. In summary: every input is in OpenNeuro
 ([`ds006683`](https://openneuro.org/datasets/ds006683)): raw imaging, an
 `events.tsv` for every run, the pre-scan thought ratings (`stimuli/`) and the
 trait measures (`phenotype/`). Participant-nominated thought phrases are not
-shared in any form, and the original PsychoPy session files are no longer
-accessible.
+shared in any form, and the original PsychoPy session files are held by the lab
+and not distributed, since they contain those phrases.
 
 ## Software
 
